@@ -17,3 +17,4 @@ vim.keymap.set("n", "<leader>yfp", "<cmd>let @+=expand('%:p')<CR>", { noremap = 
 
 vim.opt.spelllang = 'en'
 vim.opt.spell = true
+vim.opt.clipboard = "unnamedplus"
