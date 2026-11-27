@@ -6,15 +6,87 @@
       "Bash(grep*)",
       "Bash(find * -type f*)",
       "Bash(find * -type d*)",
-      "Read(*)"
-    ]
+      "Bash(head*)",
+      "Bash(tail*)",
+      "Bash(wc*)",
+      "Bash(stat*)",
+      "Bash(tree*)",
+      "Bash(rg*)",
+      "Bash(file*)",
+      "Read(*)",
+      "Bash(crit*)"
+    ],
+    "deny": [
+      "Read(~/secure/**)",
+      "Read(//**/.env)",
+      "Read(//**/.envrc)",
+      "Read(//**/.env.local)",
+      "Read(//**/config/settings/*.local.yml)",
+      "Read(//**/config/credentials/*.key)",
+      "Read(//**/config/master.key)"
+    ],
+    "ask": [
+      "Bash(crit share*)",
+      "Bash(crit push*)",
+      "Bash(crit pull*)",
+      "Bash(crit fetch*)",
+      "Bash(crit unpublish*)",
+
+      "Bash(*/.env *)",
+      "Bash(*/.env)",
+      "Bash(*.env.local*)",
+      "Bash(*.envrc*)",
+      "Bash(*.local.yml*)",
+      "Bash(*credentials/*.key*)",
+      "Bash(*master.key*)",
+      "Bash(*printenv*)",
+      "Bash(docker inspect *)",
+      "Bash(docker compose config*)",
+
+      "Bash(*mysqldump*)"
+    ],
+    "defaultMode": "auto"
   },
-  "enabledPlugins": {
-    "ruby-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true
+  "model": "sonnet",
+  "skillOverrides": {
+    "rails-upgrade-dev-sync": "off"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /Users/muga/.claude/hooks/block-secure-dir.sh"
+          }
+        ]
+      }
+    ]
   },
   "statusLine": {
     "type": "command",
     "command": "bash /Users/muga/.claude/statusline-command.sh"
-  }
+  },
+  "enabledPlugins": {
+    "ruby-lsp@claude-plugins-official": false,
+    "pyright-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "code-review@claude-plugins-official": true,
+    "crit@crit": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "mattpocock-skills@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "crit": {
+      "source": {
+        "source": "github",
+        "repo": "tomasz-tomczyk/crit"
+      }
+    }
+  },
+  "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "agentPushNotifEnabled": true
 }
