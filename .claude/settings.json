@@ -18,12 +18,14 @@
     ],
     "deny": [
       "Read(~/secure/**)",
+      "Read(~/private/**)",
       "Read(//**/.env)",
       "Read(//**/.envrc)",
       "Read(//**/.env.local)",
       "Read(//**/config/settings/*.local.yml)",
       "Read(//**/config/credentials/*.key)",
-      "Read(//**/config/master.key)"
+      "Read(//**/config/master.key)",
+      "Bash(*~/private*)"
     ],
     "ask": [
       "Bash(crit share*)",
